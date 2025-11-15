@@ -10,6 +10,10 @@ import java.io.IOException;
 import javax.swing.JFileChooser;
 import java.util.ArrayList;
 import java.util.List;
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
 /**
  *
  * @author SYARIF
@@ -40,7 +44,11 @@ public class KeuanganFrame extends javax.swing.JFrame {
     };
     private static final String DEFAULT_DATA_FILE = "data_keuangan.csv";
     private final File dataFile = new File(DEFAULT_DATA_FILE);
-
+    private static final Color COLOR_BG_MAIN   = new Color(245, 245, 245); // abu muda
+    private static final Color COLOR_PANEL     = Color.WHITE;              // panel putih
+    private static final Color COLOR_PRIMARY   = new Color(25, 118, 210);  // biru utama (#1976D2)
+    private static final Color COLOR_PRIMARY_SOFT = new Color(227, 242, 253); // biru sangat muda
+    private static final Color COLOR_DANGER    = new Color(211, 47, 47);   // merah untuk Hapus
 
     /**
      * Creates new form KeuanganFrame
@@ -51,6 +59,7 @@ public class KeuanganFrame extends javax.swing.JFrame {
         initForm();
         initListeners();
         muatDataAwal();
+        applyThemeBiru(); 
     }
     private void initForm() {
         // tanggal & jam default = sekarang
@@ -92,7 +101,11 @@ public class KeuanganFrame extends javax.swing.JFrame {
         lblTotalPemasukan.setText("Rp 0");
         lblTotalPengeluaran.setText("Rp 0");
         lblSaldo.setText("Rp 0");
-
+        
+        jLabel7.setFont(jLabel7.getFont().deriveFont(Font.BOLD, 18f)); // "statistik"
+        jLabel8.setFont(jLabel8.getFont().deriveFont(Font.BOLD));      // Total Pemasukan
+        jLabel9.setFont(jLabel9.getFont().deriveFont(Font.BOLD));      // Total Pengeluaran
+        jLabel10.setFont(jLabel10.getFont().deriveFont(Font.BOLD));    // Saldo
         // kosongkan tabel (awal aplikasi)
         DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
@@ -506,6 +519,71 @@ private void simpanOtomatis() {
         // kalau mau, bisa juga pakai JOptionPane
     }
 }
+    private void applyThemeBiru() {
+        // Background utama frame
+        getContentPane().setBackground(COLOR_BG_MAIN);
+
+        // Panel-panel utama
+        Atas.setBackground(COLOR_PANEL);
+        Tengah.setBackground(COLOR_PANEL);
+        Bawah.setBackground(COLOR_PANEL);
+
+        // Judul-judul
+        jLabel5.setForeground(COLOR_PRIMARY); // "Memo"
+        jLabel7.setForeground(COLOR_PRIMARY); // "statistik"
+
+        // Tombol utama (aksi penting)
+        stylePrimaryButton(btnTambah);
+        stylePrimaryButton(btnExport);
+        stylePrimaryButton(btnFilter);
+
+        // Tombol netral
+        styleNeutralButton(btnBersih);
+        styleNeutralButton(btnImport);
+        styleNeutralButton(btnUbah);
+
+        // Tombol hapus = merah
+        styleDangerButton(btnHapus);
+
+        // ========= TABEL: BIKIN LEBIH TERANG & JELAS =========
+        jTable1.setBackground(Color.WHITE);                 // isi tabel putih
+        jTable1.setForeground(Color.BLACK);                 // teks hitam
+        jTable1.setGridColor(new Color(224, 224, 224));     // garis grid tipis
+        jTable1.setRowHeight(24);                           // baris sedikit lebih tinggi
+        DefaultTableCellRenderer rightRenderer = new DefaultTableCellRenderer();
+        rightRenderer.setHorizontalAlignment(SwingConstants.RIGHT);
+        jTable1.getColumnModel().getColumn(5).setCellRenderer(rightRenderer); // kolom Jumlah
+
+        // Header tabel biru tegas + bold
+        var header = jTable1.getTableHeader();
+        header.setBackground(COLOR_PRIMARY);
+        header.setForeground(Color.WHITE);
+        header.setFont(header.getFont().deriveFont(Font.BOLD));
+
+        // Warna seleksi baris (lebih biru, kontras)
+        jTable1.setSelectionBackground(new Color(144, 202, 249)); // biru sedang
+        jTable1.setSelectionForeground(Color.BLACK);              // teks tetap jelas
+    }
+
+    // ==== helper tombol ====
+    private void stylePrimaryButton(javax.swing.JButton btn) {
+        btn.setBackground(COLOR_PRIMARY);
+        btn.setForeground(Color.WHITE);
+        btn.setFocusPainted(false);
+    }
+
+    private void styleNeutralButton(javax.swing.JButton btn) {
+        btn.setBackground(Color.LIGHT_GRAY);
+        btn.setForeground(Color.BLACK);
+        btn.setFocusPainted(false);
+    }
+
+    private void styleDangerButton(javax.swing.JButton btn) {
+        btn.setBackground(COLOR_DANGER);
+        btn.setForeground(Color.WHITE);
+        btn.setFocusPainted(false);
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -536,6 +614,7 @@ private void simpanOtomatis() {
         btnUbah = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
         btnBersih = new javax.swing.JButton();
+        jLabel13 = new javax.swing.JLabel();
         Bawah = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -596,7 +675,7 @@ private void simpanOtomatis() {
         jLabel5.setText("Memo");
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel6.setText("Jumlah");
+        jLabel6.setText("Jumlah RP:");
 
         btnTambah.setText("Tambah");
 
@@ -606,6 +685,9 @@ private void simpanOtomatis() {
 
         btnBersih.setText("Bersih");
 
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel13.setText("Jam");
+
         javax.swing.GroupLayout AtasLayout = new javax.swing.GroupLayout(Atas);
         Atas.setLayout(AtasLayout);
         AtasLayout.setHorizontalGroup(
@@ -613,31 +695,37 @@ private void simpanOtomatis() {
             .addGroup(AtasLayout.createSequentialGroup()
                 .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(AtasLayout.createSequentialGroup()
-                        .addGap(67, 67, 67)
-                        .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(AtasLayout.createSequentialGroup()
+                                .addGap(67, 67, 67)
+                                .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AtasLayout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jLabel6)
+                                .addGap(9, 9, 9)))
                         .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(AtasLayout.createSequentialGroup()
                                 .addComponent(spinJam, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(spinMenit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(spinMenit, javax.swing.GroupLayout.DEFAULT_SIZE, 73, Short.MAX_VALUE))
                             .addComponent(dateChooserTanggal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jTextField1)
                             .addComponent(cmbKategori, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbJenis, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtJumlah, javax.swing.GroupLayout.Alignment.TRAILING))
+                            .addComponent(txtJumlah)
+                            .addComponent(cmbJenis, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(AtasLayout.createSequentialGroup()
-                                .addGap(161, 161, 161)
+                                .addGap(152, 152, 152)
                                 .addComponent(jLabel5))
                             .addGroup(AtasLayout.createSequentialGroup()
-                                .addGap(38, 38, 38)
+                                .addGap(29, 29, 29)
                                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(AtasLayout.createSequentialGroup()
                         .addGap(309, 309, 309)
@@ -662,18 +750,19 @@ private void simpanOtomatis() {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(spinJam, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(spinMenit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(spinMenit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel13))
                         .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(AtasLayout.createSequentialGroup()
-                                .addGap(24, 24, 24)
-                                .addComponent(jLabel6)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGap(46, 46, 46)
                                 .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                                     .addComponent(jLabel2)
                                     .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(AtasLayout.createSequentialGroup()
                                 .addGap(18, 18, 18)
-                                .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel6))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(AtasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(cmbKategori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -735,7 +824,6 @@ private void simpanOtomatis() {
             .addGroup(BawahLayout.createSequentialGroup()
                 .addGap(67, 67, 67)
                 .addGroup(BawahLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 110, Short.MAX_VALUE)
                     .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -761,6 +849,10 @@ private void simpanOtomatis() {
                         .addComponent(btnFilter)
                         .addGap(14, 14, 14)))
                 .addGap(67, 67, 67))
+            .addGroup(BawahLayout.createSequentialGroup()
+                .addGap(99, 99, 99)
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         BawahLayout.setVerticalGroup(
             BawahLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -790,6 +882,9 @@ private void simpanOtomatis() {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
@@ -936,6 +1031,7 @@ private void simpanOtomatis() {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

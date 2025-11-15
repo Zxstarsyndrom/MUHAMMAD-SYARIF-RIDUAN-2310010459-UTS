@@ -1,5 +1,6 @@
 tanggal;jam;deskripsi;kategori;jenis;jumlah;memo
-16 Nov 2025;00:47;;Gaji;Pemasukan;500000.0;
-16 Nov 2025;00:48;;Gaji;Pemasukan;1000000.0;
-16 Nov 2025;00:47;;Hadiah;Pemasukan;700000.0;
-16 Nov 2025;00:48;;Belanja Harian;Pengeluaran;100000.0;
+16 Nov 2025;01:10;salary;Gaji;Pemasukan;5000000.0;gajih ke-1
+16 Nov 2025;01:10;salary;Gaji;Pemasukan;100000.0;gajih ke-2
+16 Nov 2025;01:09;kaka;Hadiah;Pemasukan;7000000.0;dikasih kaka, tumben banget
+16 Nov 2025;01:09;glow;Belanja Harian;Pengeluaran;1000000.0;belanja sama mamah
+16 Nov 2025;01:08;mama adi;Makan & Minum;Pengeluaran;300000.0;Makanan nya enak banget aku suka
